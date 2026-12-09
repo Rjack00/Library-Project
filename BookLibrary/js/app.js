@@ -16,7 +16,7 @@
       }
     }
 
-    //////////////////// init //////////////////////////////
+    //\\\\\\\\\\\ init 
 
     init() {
       this.makeRequest();
@@ -28,7 +28,7 @@
       
     }
 
-    ////////////////// bind events ///////////////////////
+    //\\\\\\\\ bind events 
 
     _bindEvents() {
       $("#table_id").on("click", ".editButton2", $.proxy(this.editHandler, this));
@@ -49,7 +49,7 @@
       return false;
     }
 
-    ////////////////////// builds table /////////////////////////////
+    //\\\\\\\\ builds table
 
     buildTable() {
       
@@ -93,7 +93,7 @@
     }
 
 
-    ////////////////////// table delete button ///////////////////////
+    //\\\\\\\ table delete button
 
     _deleteButton(e) {
       var row = $(e.currentTarget).parent().parent();
@@ -106,7 +106,7 @@
 
     }
 
-    /////////////////////// authors modal-table //////////////////////
+    //\\\\\\\\ authors modal-table 
 
     _deleteAuthor(e) {
       var _this = this;
@@ -139,14 +139,14 @@
       });
     }
 
-    //////////////////// handle all authors button /////////////////////
+    //\\\\\\\\ handle all authors button
 
     _handleAllAuthors () {
       
       this._getAuthors();
     }
 
-    /////////////////// Edit handler //////////////////////////////
+    //\\\\\\\\ Edit handler
 
     editHandler(e) {
     
@@ -176,7 +176,7 @@
       }
     
 
-    /////////////////// random book handler ///////////////////////////////
+    //\\\\\\\\ random book handler
 
     _handleRandomBookBtn() {
       var randomBook = this.getRandomBook();
@@ -190,7 +190,7 @@
       this.$randomID.text(randomBook._id);
     }
 
-    /////////////////// find elements ///////////////////////////////////
+    //\\\\\\\\ find elements
 
     _findElements() {
       this.$table = $('#table_id');
@@ -203,7 +203,7 @@
       this.$randomID = $(".book-id");
     }
 
-    /////////////////// add a new book button jQ //////////////////////////////
+    //\\\\\\\\ add a new book button jQ 
 
     _handleAddBookBtn(e) {
       e.stopPropagation();
@@ -231,7 +231,7 @@
     }
 
 
-    ///////////////////// Add another book - button handler //////////////////////////////////
+    //\\\\\\\\ Add another book - button handler
 
     _handleAnotherBook(e) {
       e.stopPropagation();
@@ -239,7 +239,7 @@
       $(".staticForm").append(this.$formTable.clone());
     }
 
-    ///////////////////// Add allBooks button (not working) ///////////////////////////////////////
+    //\\\\\\\\ Add allBooks button (not working)
 
     // _handleAllBooksBtn() {
     //   gLib1.addBooks(moreBooks);
@@ -254,7 +254,7 @@
     //   this.d_table.fnDraw();
     // }
 
-    ///// addBook to myBookArray function
+    //\\\\\\ addBook to myBookArray function
     
     addBook(book, callbackFunction) {
       for (var i = 0; i < this.myBookArray.length; i++) {
@@ -271,7 +271,7 @@
       
     }
 
-    /////// removeBookByTitle function
+    //\\\\\\\ removeBookByTitle function
 
     removeBookByTitle(title) {
       for (var i = 0; i < this.myBookArray.length; i++) {
@@ -287,7 +287,7 @@
       return false;
     }
 
-    /////// removeBookByAuthor function
+    //\\\\\\\ removeBookByAuthor function
 
     removeBookByAuthor(author) {
       var result = false;
@@ -300,7 +300,7 @@
       return result;
     }
 
-    /////// getRandomBook function
+    //\\\\\\\ getRandomBook function
 
     getRandomBook() {
       if (this.myBookArray.length == 0) {
@@ -309,7 +309,7 @@
       return this.myBookArray[Math.floor(Math.random() * this.myBookArray.length)];
     }
 
-    /////// getBookByTitle(title)
+    //\\\\\\\ getBookByTitle(title)
 
     getBookByTitle(title) {
       var matchingTitles = [];
@@ -321,7 +321,7 @@
       return matchingTitles;
     }
 
-    //////// getBookByAuthor(authorName)
+    //\\\\\\\ getBookByAuthor(authorName)
 
     getBookByAuthor(authorName) {
       var matchingTitles = [];
@@ -333,7 +333,7 @@
       return matchingTitles;
     }
 
-    //////// addBooks(books)
+    //\\\\\\\ addBooks(books)
 
     addBooks(books) {
       var count = 0;
@@ -345,7 +345,7 @@
       return count;
     }
 
-    /////// getAuthor()
+    //\\\\\\\ getAuthor()
 
     getAuthors() {
       var authorsArray = [];
@@ -358,7 +358,7 @@
       return authorsArray;
     }
 
-    //////// getRandomAuthorName function
+    //\\\\\\ getRandomAuthorName function
 
     getRandomAuthorName() {
       if (this.myBookArray.length == 0) {
@@ -367,7 +367,7 @@
       return this.myBookArray[Math.floor(Math.random() * this.myBookArray.length)].author;
     }
 
-    //////// betterSearch
+    //\\\\\\\ betterSearch
 
     betterSearch(string) {
       var matchingItems = [];
@@ -377,7 +377,7 @@
     }
 
 
-    ////////////// Ajax request for API to replace local storage///
+    //\\\\\\\ Ajax request for API to replace local storage
 
     makeRequest() {
       let _this = this;
@@ -402,7 +402,7 @@
       })
     }
 
-    ////////////// ajax post to add book //////////////////
+    //\\\\\\\ ajax post to add book 
 
     addBookAjax(book) {
       console.log("Im here");
@@ -423,7 +423,7 @@
         console.log("fail")
       })
     }
-    ///////////////// Ajax put ///////////////////////////
+    //\\\\\\\ Ajax put 
 
     saveChangesAjax(editedBook) {
       console.log("Im here",editedBook);
@@ -445,7 +445,7 @@
       })
     }
 
-    ///////////////// Ajax delet ////////////////////////
+    //\\\\\\\ Ajax delete
 
     deleteBookAjax(book) {
       console.log("ajax");
@@ -463,7 +463,7 @@
       })
     }
 
-    //////// localstorage
+    //\\\\\\\ localstorage
 
       // setObject(instanceKey) {
       //   localStorage.setItem(instanceKey, JSON.stringify(this.myBookArray));
@@ -497,7 +497,7 @@
 
 
 
-    ///////////////// document ready ////////////////////////////////
+    //\\\\\\\ document ready 
 
     $(document).ready(function() {
       window.gLib1 = new Library("gLib1");
@@ -508,13 +508,13 @@
 
 
 
-/////// Lib Instance
+//\\\\\\\ Lib Instance
 
 let gLib1 = new Library("gLib1");
 let gLib2 = new Library("gLib2");
 
 
-  /////// Book Instances
+  //\\\\\\\ Book Instances
 
   var gIt = new Book({ cover: "images/it-image.jpg", title: "IT", author: "Stephen King", numberOfPages: 800, publishDate: "December 17, 1995" });
   var gCatcherInTheRye = new Book({ cover: "images/catcher-image.jpg", title: "Catcher In The Rye", author: "JD Salinger", numberOfPages: 200, publishDate: "December 25, 1987" });
@@ -531,7 +531,7 @@ let gLib2 = new Library("gLib2");
   var gBandOfBrothers = new Book({ cover: "images/band-bros.jpg", title: "Band of Brothers", author: "Stephen E. Ambrose", numberOfPages: "336", publishDate: "1992" })
 
 
-  ///////array of addBooks
+  //\\\\\\\array of addBooks
 
   var moreBooks = ([gIt, gCatcherInTheRye, gGoodBook, gGoodToGreat, gPapillon, g1984, gHitchhikersGuide, gRobinsonCrusoe, gJourneyToTheCenterOfTheEarth, gMereChristianity, gBeowulf, gBandOfBrothers]);
 })();

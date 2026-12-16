@@ -24,8 +24,11 @@ router.post('/', function (req, res) {
 // RETURNS ALL BOOKS IN THE DATABASE
 router.get('/', function (req, res) {
 
-    Library.find({}, function (err, books) {
-        if (err) return res.status(500).send("There was a problem finding books in library.");
+   Library.find({}, function (err, books) {
+        if (err) {
+            console.error(err);
+            return res.status(500).send("There was a problem finding books in library.");
+        }
         res.status(200).send(books);
     });
 

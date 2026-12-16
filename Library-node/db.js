@@ -1,3 +1,4 @@
 // db.js
+require('dotenv').config();
 var mongoose = require('mongoose');
-mongoose.connect('mongodb://localhost/bookLibrary');
+mongoose.connect(process.env.MONGODB_URI);

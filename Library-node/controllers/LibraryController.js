@@ -5,34 +5,38 @@ var Library = require('../Library');
 var router = express.Router();
 
 router.use(bodyParser.urlencoded({ extended: true }));
+router.use(bodyParser.json());
 
 // CREATES A NEW BOOK IN LIBRARY
-router.post('/', function (req, res) {
-  Library.create({
+router.post('/', async function (req, res) {
+  try {
+    const book = await Library.create({
       title : req.body.title,
       author : req.body.author,
       publishDate : Date.now(),
       numberOfPages : req.body.numberOfPages,
       cover : req.body.cover
-    },
-    function (err, book) {
-      if (err) return res.status(500).send("There was a problem adding the information to the database.");
-      res.status(200).send(book);
     });
+
+    res.status(200).send(book);
+
+ } catch (err) {
+      res.status(500).send("There was a problem adding the information to the database.");
+    }
 });
 
 // RETURNS ALL BOOKS IN THE DATABASE
-router.get('/', function (req, res) {
+router.get('/', async function (req, res) {
+    try {
+        const books = await Library.find({});
 
-   Library.find({}, function (err, books) {
-        if (err) {
-            console.error(err);
-            return res.status(500).send("There was a problem finding books in library.");
-        }
         res.status(200).send(books);
-    });
 
+    } catch (error) {
+        res.status(500).send("There was a problem finding books in library.");
+    }
 });
+
 // GETS SINGLE BOOK FROM DB
 router.get('/:id', function (req, res) {
 

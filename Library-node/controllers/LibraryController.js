@@ -38,14 +38,19 @@ router.get('/', async function (req, res) {
 });
 
 // GETS SINGLE BOOK FROM DB
-router.get('/:id', function (req, res) {
+router.get('/:id', async function (req, res) {
+    try {
+        const book = await Library.findById(req.params.id);
 
-    Library.findById(req.params.id, function (err, book) {
-        if (err) return res.status(500).send("There was a problem finding book.");
-        if (!book) return res.status(404).send("No book found.");
+        if (!book) {
+            return res.status(404).send("No book found.");
+        }
+
         res.status(200).send(book);
-    });
 
+    } catch (error) {
+        res.status(500).send("There was a problem finding book.");
+    }
 });
 
 // DELETES A BOOK FROM THE DATABASE

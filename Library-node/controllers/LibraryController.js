@@ -18,9 +18,9 @@ router.post('/', async function (req, res) {
       cover : req.body.cover
     });
 
-    res.status(200).send(book);
+    res.status(201).send(book);
 
- } catch (err) {
+ } catch (error) {
       res.status(500).send("There was a problem adding the information to the database.");
     }
 });
@@ -75,7 +75,7 @@ router.put('/:id', async function (req, res) {
         const book = await Library.findByIdAndUpdate(
             req.params.id, 
             req.body, 
-            { new: true }
+            { new: true, runValidators: true }
         );
 
         if (!book) {

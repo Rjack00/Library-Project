@@ -54,19 +54,39 @@ router.get('/:id', async function (req, res) {
 });
 
 // DELETES A BOOK FROM THE DATABASE
-router.delete('/:id', function (req, res) {
-    Library.findByIdAndRemove(req.params.id, function (err, book) {
-        if (err) return res.status(500).send("There was a problem deleting the book.");
-        res.status(200).send("Book "+ book.title +" was deleted.");
-    });
+router.delete('/:id', async function (req, res) {
+    try{
+        const book = await Library.findByIdAndDelete(req.params.id);
+
+        if (!book) {
+            return res.status(404).send("No book found.");
+        }
+
+        res.status(200).send(book);
+
+    } catch(error) {
+        res.status(500).send("There was a problem deleting the book.")
+    }
 });
 
 // UPDATES A SINGLE BOOK IN THE DATABASE
-router.put('/:id', function (req, res) {
-    Library.findByIdAndUpdate(req.params.id, req.body, {new: true}, function (err, book) {
-        if (err) return res.status(500).send("There was a problem updating the book.");
+router.put('/:id', async function (req, res) {
+    try {
+        const book = await Library.findByIdAndUpdate(
+            req.params.id, 
+            req.body, 
+            { new: true }
+        );
+
+        if (!book) {
+            return res.status(404).send("No book found.");
+        }
+
         res.status(200).send(book);
-    });
+
+    } catch (error) {
+        res.status(500).send("There was a problem updating the book.");
+    }
 });
 
 module.exports = router;

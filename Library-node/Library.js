@@ -1,11 +1,32 @@
 // Library.js
 var mongoose = require('mongoose');
 var LibrarySchema = new mongoose.Schema({
-  title: String,
-  author: String,
-  numberOfPages: Number,
-  publishDate: Date,
-  cover: String //Base64 Encoded
+  title: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  author: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  numberOfPages: {
+    type: Number,
+    required: true,
+    min: 1,
+    validate: {
+      validator: Number.isInteger,
+      message: 'Number of pages must be a whole number'
+    }
+  },
+  publishDate: {
+    type: Date,
+    required: true
+  },
+  cover: {
+    type: String //Base64 Encoded
+  }
 });
 mongoose.model('Library', LibrarySchema);
 
